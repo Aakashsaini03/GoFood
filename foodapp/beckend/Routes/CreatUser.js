@@ -8,10 +8,10 @@ router.post("/creatuser",
     [
         body('email').isEmail(),
         body('name').isLength({min:5}),
-         body('password').isLength({min:5}),
+         body('password','Incorrect Message').isLength({min:5}),
     ],async(req,res)=>{
        const errors=validationResult(req);
-       if(!error.isempty()){
+       if(!errors.isEmpty()){
         return res.status(400).json({error:errors.array()})
        } 
    try{
